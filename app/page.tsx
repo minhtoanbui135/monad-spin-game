@@ -37,7 +37,7 @@ export default function Home() {
       <section className="auth-section">
         <div className="logo-section">
           <img src="/spin-logo.svg" alt="Monad Games" className="logo" />
-          <span className="logo-text">Monad Spin Game</span>
+          <span className="logo-text">Spin Monad Game</span>
         </div>
         <WalletConnect 
           onAddressChange={handleAddressChange} 

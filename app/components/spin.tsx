@@ -5,7 +5,12 @@ import LeaderboardPopup from "./LeaderboardPopup";
 import { useAppConfig } from "./AppConfigProvider";
 
 /** ========= Wheel config ========= **/
-type Slice = { label: string; payout: number; weight: number; multiplier?: number };
+type Slice = {
+  label: string;
+  payout: number;
+  weight: number;
+  multiplier?: number;
+};
 const SLICES: Slice[] = [
   { label: "100", payout: 100, weight: 20 },
   { label: "1000", payout: 1000, weight: 8 },
@@ -35,7 +40,7 @@ function computeTargetAngle(sliceIndex: number, count: number) {
   const randomSpins = 8 + Math.floor(Math.random() * 3); // 8, 9, hoặc 10
   const full = 360 * randomSpins;
   // quay theo chiều kim đồng hồ → dương để CSS rotateZ quay cùng chiều
-  return (full + base);
+  return full + base;
 }
 
 interface GameState {
@@ -81,7 +86,6 @@ export default function SpinGame({
   const [resultIndex, setResultIndex] = useState<number | null>(null);
   const [finalAngle, setFinalAngle] = useState(0);
   const [spinKey, setSpinKey] = useState(0); // force reflow transition khi spin liên tiếp
-
 
   const tRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -163,7 +167,7 @@ export default function SpinGame({
         // Xử lý logic cho các trường hợp đặc biệt
         let finalPayout = got.payout;
         let finalScore = newScore;
-        
+
         if (got.multiplier === 2) {
           if (got.label === "x2") {
             // Nhân đôi điểm hiện tại
@@ -175,7 +179,7 @@ export default function SpinGame({
             finalScore = cur.score + finalPayout;
           }
         }
-        
+
         const best = Math.max(cur.bestScore, finalScore);
         if (best > cur.bestScore) saveBest(best);
 
@@ -279,18 +283,15 @@ export default function SpinGame({
             <div className="wheel-wrap">
               <div
                 key={spinKey}
-                className={`wheel no-img ${isSpinning ? 'spinning' : ''}`}
+                className={`wheel no-img ${isSpinning ? "spinning" : ""}`}
                 style={{ transform: `rotate(${finalAngle}deg)` }}
-              >
-              </div>
+              ></div>
 
               {/* pointer cố định ở đỉnh */}
               <div className="wheel-pointer" aria-hidden />
               <div className="wheel-cap" aria-hidden />
             </div>
           </div>
-
-
         </div>
 
         {/* Legend card bên phải */}
@@ -299,24 +300,35 @@ export default function SpinGame({
             {SLICES.map((slice, index) => (
               <button
                 key={index}
-                className={`legend-item ${resultIndex === index ? 'active' : ''}`}
-                style={{
-                  '--slice-color': index === 0 ? '#2A9D6B' : 
-                                  index === 1 ? '#C44A4A' : 
-                                  index === 2 ? '#D4A93E' : 
-                                  index === 3 ? '#8B6CD9' : 
-                                  index === 4 ? '#E67A33' : 
-                                  index === 5 ? '#3DB8D9' : 
-                                  index === 6 ? '#D95A7A' : '#8BCA6A'
-                } as React.CSSProperties}
+                className={`legend-item ${
+                  resultIndex === index ? "active" : ""
+                }`}
+                style={
+                  {
+                    "--slice-color":
+                      index === 0
+                        ? "#2A9D6B"
+                        : index === 1
+                        ? "#C44A4A"
+                        : index === 2
+                        ? "#D4A93E"
+                        : index === 3
+                        ? "#8B6CD9"
+                        : index === 4
+                        ? "#E67A33"
+                        : index === 5
+                        ? "#3DB8D9"
+                        : index === 6
+                        ? "#D95A7A"
+                        : "#8BCA6A",
+                  } as React.CSSProperties
+                }
                 title={`${slice.label} points (${slice.weight}% chance)`}
               >
                 <div className="legend-color"></div>
                 <span className="legend-points">{slice.label}</span>
               </button>
             ))}
-            
-
           </div>
         </div>
       </div>

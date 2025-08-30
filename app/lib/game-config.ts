@@ -14,8 +14,8 @@ export const GAME_CONFIG = {
   
   // Game metadata for smart contract registration
   METADATA: {
-    name: 'Monad Spin Game',
-    url: 'https://monad-game-2048.vercel.app',
-    image: 'https://picsum.photos/200'
+    name: 'Spin Monad Game',
+    url: 'https://spin-monad-game.vercel.app/',
+    image: 'https://ibb.co/R4YDjF80'
   }
 } as const;
