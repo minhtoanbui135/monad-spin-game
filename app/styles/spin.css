@@ -1,0 +1,525 @@
+/* ===================== Tokens ===================== */
+:root {
+  --violet-50: #f5f3ff;
+  --violet-100: #ede9fe;
+  --violet-200: #ddd6fe;
+  --violet-300: #c4b5fd;
+  --violet-400: #a78bfa;
+  --violet-500: #8b5cf6;
+  --violet-600: #7c3aed;
+  --violet-700: #6d28d9;
+  --violet-800: #5b21b6;
+  --violet-900: #4c1d95;
+
+  --green-200: #d1fae5;
+  --green-500: #10b981;
+  --green-600: #059669;
+
+  --surface: #1e1e1e;
+  --surface-2: #232323;
+  --surface-3: #2c2c2c;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-2: rgba(255, 255, 255, 0.08);
+}
+
+/* ===================== Base ===================== */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: fit-content; /* Bỏ cố định, để tự động điều chỉnh */
+  min-height: 80%;
+  align-self: flex-start;
+  /* đẩy lên trên */
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 14px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.game-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.player-badge {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ==== Wheel (giữ dice-row, thay nội dung bên trong) ==== */
+.dice-layout {
+  width: 450px;
+  height: 450px;
+  flex-shrink: 0; /* Không co lại */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: 350px; /* Kích thước mới */
+  /* vừa khung .dice-row */
+  height: 350px; /* Kích thước mới */
+  display: grid;
+  place-items: center;
+  flex-shrink: 0; /* Không co lại */
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  transition: none; /* Không có transition mặc định */
+  will-change: auto; /* Không cần will-change mặc định */
+}
+
+.wheel.spinning {
+  transition: transform 4.5s cubic-bezier(.18, .8, .2, 1); /* Tăng từ 3.2s lên 4.5s để quay chậm hơn */
+  will-change: transform;
+}
+
+.wheel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* pointer ở đỉnh (12h) */
+.wheel-pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg); /* Quay 180 độ để mũi nhọn hướng xuống */
+  width: 0;
+  height: 0;
+  border-left: 21px solid transparent; /* Tăng 50% từ 14px */
+  border-right: 21px solid transparent; /* Tăng 50% từ 14px */
+  border-bottom: 33px solid #ffd166; /* Tăng 50% từ 22px */
+  /* vàng */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+  z-index: 2;
+}
+
+/* nắp trung tâm */
+.wheel-cap {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #f6d365, #c08a2b);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), 0 2px 8px rgba(0, 0, 0, .25);
+  z-index: 1;
+}
+
+/* Khi không có ảnh: vẽ wheel bằng conic-gradient */
+.wheel.no-img {
+  background:
+    conic-gradient(
+      from -9deg,
+      #2A9D6B 0deg,   #2A9D6B 45deg,      /* Xanh lá đậm */
+      #C44A4A 45deg,  #C44A4A 90deg,      /* Đỏ đậm */
+      #D4A93E 90deg,  #D4A93E 135deg,     /* Vàng đậm */
+      #8B6CD9 135deg, #8B6CD9 180deg,     /* Tím đậm */
+      #E67A33 180deg, #E67A33 225deg,     /* Cam đậm */
+      #3DB8D9 225deg, #3DB8D9 270deg,     /* Xanh dương đậm */
+      #D95A7A 270deg, #D95A7A 315deg,     /* Hồng đậm */
+      #8BCA6A 315deg, #8BCA6A 360deg      /* Xanh lá nhạt đậm */
+    );
+  border-radius: 999px;
+  position: relative;
+}
+
+/* Vẽ vạch ngăn lát (8 lát) */
+.wheel.no-img::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:999px;
+  /* mask những đường chia 8 phần */
+  background:
+    conic-gradient(#0000 0 44deg, rgba(0,0,0,.15) 44deg 46deg, #0000 46deg) 0/100% 100%;
+  -webkit-mask: radial-gradient(circle 49% at 50% 50%, #000 98%, #0000 99%);
+  pointer-events:none;
+}
+
+/* ===================== Game Core Layout ===================== */
+.game-core {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  width: 100%; /* Chiếm toàn bộ chiều rộng của container */
+}
+
+/* ===================== Wheel Legend ===================== */
+.wheel-legend {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  width: 150px; /* Cố định chiều rộng */
+  height: 450px; /* Cố định chiều cao */
+  flex-shrink: 0; /* Không co lại */
+}
+
+
+
+.legend-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%; /* Chiếm toàn bộ chiều cao của legend */
+  justify-content: space-between; /* Chia đều các ô */
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.legend-item:hover {
+  background: var(--surface);
+  border-color: var(--border-2);
+  transform: translateX(2px);
+}
+
+/* Hiệu ứng sáng lên cho ô legend khi có kết quả */
+.legend-item.active {
+  background: var(--surface);
+  border-color: var(--slice-color);
+  box-shadow: 0 0 15px var(--slice-color);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+.legend-item.active .legend-color {
+  box-shadow: 0 0 10px var(--slice-color);
+  transform: scale(1.2);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--slice-color);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.legend-points {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+
+
+
+/* ===================== Score Panel ===================== */
+.score-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 400px;
+}
+
+.score-button {
+  background: var(--surface-3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px; /* Tăng từ 10px 12px lên 12px 16px để bằng control-button */
+  font-size: 15px; /* Thêm font-size 15px để bằng control-button */
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: default;
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .1s ease;
+}
+
+.score-button .score-value {
+  display: inline-block;
+  min-width: 44px;
+  text-align: right;
+}
+
+.score-button.best-score {
+  background: #222;
+}
+
+.score-button.play-count {
+  background: #3a3a3a;
+}
+
+.score-button.leaderboard-btn {
+  cursor: pointer;
+  user-select: none;
+}
+
+.score-button.leaderboard-btn:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+.score-button.leaderboard-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===================== Spin Layout (reuse dice-layout) ===================== */
+.dice-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background: var(--green-200);
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* ----- Result Row (reuse .dice-row/.die) ----- */
+.dice-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.die {
+  width: 100px;
+  height: 100px;
+  background: #fff;
+  color: #111;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.die.empty {
+  opacity: .6;
+  font-size: 28px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.die .dice-icon {
+  /* nếu còn ảnh svg cũ thì giữ */
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  justify-self: center;
+  align-self: center;
+}
+
+/* ===================== Spin Animations ===================== */
+/* Hiệu ứng “đang quay” cho ô trung tâm (⟳) */
+@keyframes spin-rotor {
+  0% {
+    transform: rotate(0deg) scale(1);
+    filter: blur(0);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.06);
+    filter: blur(.4px);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+.die.rolling {
+  background: #fff;
+  color: #111;
+  outline: 3px solid var(--violet-300);
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.55);
+}
+
+.die.rolling::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg,
+      rgba(124, 58, 237, 0.07),
+      rgba(124, 58, 237, 0.25),
+      rgba(124, 58, 237, 0.07));
+  animation: wheel-sheen 1s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes wheel-sheen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.die.rolling>* {
+  animation: spin-rotor 900ms cubic-bezier(.5, 0, .5, 1) infinite;
+}
+
+/* “nảy” khi hiện kết quả */
+@keyframes result-pop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  60% {
+    transform: translateY(-8px) scale(1.08);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.die:not(.rolling):not(.empty) {
+  animation: result-pop 300ms ease-out;
+}
+
+.choose-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px; /* Tăng từ 14px lên 18px (tăng 30%) */
+  font-weight: 500;
+  margin-bottom: 0;
+  margin-top: auto;
+  font-style: italic;
+}
+
+
+
+/* ===================== Controls ===================== */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.control-button {
+  background: var(--violet-600);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform .1s ease, box-shadow .2s ease, opacity .2s ease;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  text-align: center;
+}
+
+.control-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.control-button:active {
+  transform: translateY(1px);
+}
+
+.control-button.new-game {
+  background: var(--green-500);
+}
+
+.control-button.save-score {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.control-button:disabled,
+.control-button[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===================== Small Responsive ===================== */
+@media (max-width: 768px) {
+  .game-container {
+    padding: 10px 8px;
+  }
+
+  .score-panel {
+    min-width: 0;
+  }
+
+
+
+  .die {
+    width: 72px;
+    height: 72px;
+    font-size: 18px;
+  }
+
+  .control-button {
+    min-width: 110px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+/* ===================== Ultra Small ===================== */
+@media (max-width: 420px) {
+  .die {
+    width: 60px;
+    height: 60px;
+    font-size: 16px;
+  }
+}
