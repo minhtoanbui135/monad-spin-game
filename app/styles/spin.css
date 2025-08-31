@@ -12,8 +12,10 @@
   --violet-900: #4c1d95;
 
   --green-200: #d1fae5;
+  --green-300: #86efac;
   --green-500: #10b981;
   --green-600: #059669;
+  --violet-600: #7c3aed;
 
   --surface: #1e1e1e;
   --surface-2: #232323;
@@ -406,7 +408,7 @@
 .die.rolling {
   background: #fff;
   color: #111;
-  outline: 3px solid var(--violet-300);
+  outline: 3px solid var(--green-300);
   box-shadow: 0 0 18px rgba(167, 139, 250, 0.55);
 }
 

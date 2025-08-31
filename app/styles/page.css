@@ -1,16 +1,18 @@
 /* ========= APP SHELL ========= */
 :root {
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-200: #bbf7d0;
-  --green-300: #86efac;
-  --green-400: #4ade80;
-  --green-500: #22c55e;
-  --green-600: #16a34a;
-  --green-700: #15803d;
-  --green-800: #166534;
-  --green-900: #14532d;
-  --green-950: #052e16;
+  --violet-50: #f0fdf4;
+  --violet-100: #dcfce7;
+  --violet-200: #bbf7d0;
+  --violet-300: #86efac;
+  --violet-400: #4ade80;
+  --violet-500: #22c55e;
+  --violet-600: #16a34a;
+  --violet-700: #15803d;
+  --violet-800: #166534;
+  --violet-900: #14532d;
+  --violet-950: #052e16;
+
+
 
   --text-on-light: #052e16;
   --text-on-dark: #ffffff;
@@ -28,7 +30,7 @@
   width: 100vw;
   margin: 0;
   padding: 10px 0;
-  background: linear-gradient(to bottom, var(--green-100), var(--green-400));
+  background: linear-gradient(to bottom, var(--violet-100), var(--violet-400));
   overflow-x: hidden;
 }
 
@@ -84,7 +86,7 @@
 
 .user-btn:hover {
   box-shadow: var(--shadow-md);
-  background: var(--green-600);
+  background: var(--violet-600);
 }
 
 .user-btn:only-child {
@@ -96,7 +98,7 @@
 }
 
 .user-btn:only-child:hover {
-  background: var(--green-400);
+  background: var(--violet-400);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
 }
@@ -143,7 +145,7 @@
 
 .wallet-btn button:hover {
   box-shadow: var(--shadow-md);
-  background: var(--green-600);
+  background: var(--violet-600);
 }
 
 .copy-alert {
@@ -194,7 +196,7 @@
 }
 
 .social-button:hover {
-  background: var(--green-600);
+  background: var(--violet-600);
   border-color: rgba(255, 255, 255, .4);
   transform: translateY(-2px);
 }
@@ -330,7 +332,7 @@
 }
 
 .popup-header {
-  background: var(--green-600);
+  background: var(--violet-600);
   color: #fff;
   padding: 16px 20px;
   display: flex;
@@ -376,7 +378,7 @@
 .popup-body {
   padding: 16px 20px;
   overflow: auto;
-  background: var(--green-200);
+  background: var(--violet-200);
   flex: 1 1 auto;
 }
 
@@ -403,7 +405,7 @@
   /* dính header khi cuộn nội dung bảng */
   top: 0;
   z-index: 2;
-  background: var(--green-600);
+  background: var(--violet-600);
   color: #fff;
   font-weight: 800;
   letter-spacing: 0.2px;
@@ -418,7 +420,7 @@
 }
 
 .table-row {
-  color: #000; /* Thay đổi từ var(--green-700) thành đen */
+  color: #000; /* Thay đổi từ var(--violet-700) thành đen */
   border-top: 1px solid #eef2f7;
   background: #fff;
   transition: background 0.15s ease;
@@ -432,7 +434,7 @@
 
 .table-row:hover {
   background: #f3faf6;
-  /* nhẹ theo tone xanh */
+  /* nhẹ theo tone violet */
 }
 
 .table-row>div {
@@ -485,7 +487,7 @@
   border-radius: 6px;
   text-decoration: underline;
   text-underline-offset: 2px;
-  color: #000; /* Thay đổi từ var(--green-700) thành đen */
+  color: #000; /* Thay đổi từ var(--violet-700) thành đen */
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -525,7 +527,7 @@
 }
 
 .popup-body::-webkit-scrollbar-thumb {
-  background: var(--green-600);
+  background: var(--violet-600);
   border-radius: 8px;
   border: 2px solid #e9f5ef;
 }
@@ -569,7 +571,7 @@
 /* ====== Empty state / helper ====== */
 .leaderboard-empty {
   padding: 16px 20px;
-  color: #000; /* Thay đổi từ var(--green-700) thành đen */
+  color: #000; /* Thay đổi từ var(--violet-700) thành đen */
   background: #f0fdf4;
   border-top: 1px solid #e5e7eb;
   text-align: center;
